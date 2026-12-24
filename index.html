@@ -357,6 +357,11 @@
                     </div>
                 </div>
 
+                <form class="deposit-form" method="post" data-value="380" hidden style="margin-bottom:8px">
+                    <input type="hidden" name="camp" value="weekend"><input type="hidden" name="attr">
+                    <button type="submit" class="btn btn-primary btn-block">Reserve: &euro;190 deposit</button>
+                </form>
+                <p class="deposit-note" hidden style="font-size:13px;margin:0 0 10px;text-align:center">After payment you&rsquo;ll fill in a short questionnaire. The payment page shows ANDAMA as the recipient.</p>
                 <button type="button" class="btn btn-primary btn-block schedule-cta" onclick="openLeadForm('', '')">Get notified</button>
             </div>
 
@@ -399,6 +404,15 @@
                     </div>
                 </div>
 
+                <form class="deposit-form" method="post" data-value="770" hidden style="margin-bottom:8px">
+                    <input type="hidden" name="camp" value="morning"><input type="hidden" name="attr">
+                    <button type="submit" class="btn btn-primary btn-block">Morning group: &euro;390 deposit</button>
+                </form>
+                <form class="deposit-form" method="post" data-value="770" hidden style="margin-bottom:8px">
+                    <input type="hidden" name="camp" value="evening"><input type="hidden" name="attr">
+                    <button type="submit" class="btn btn-primary btn-block">Evening group: &euro;390 deposit</button>
+                </form>
+                <p class="deposit-note" hidden style="font-size:13px;margin:0 0 10px;text-align:center">After payment you&rsquo;ll fill in a short questionnaire. The payment page shows ANDAMA as the recipient.</p>
                 <button type="button" class="btn btn-primary btn-block schedule-cta" onclick="openLeadForm('', '')">Get notified</button>
             </div>
 
@@ -1268,5 +1282,21 @@
 
     <script src="assets/js/pixels.js?v=33"></script>
     <script src="assets/js/main.js?v=34"></script>
+    <script>
+    // Revolut deposit buttons: visible only on local dev until the checkout Worker is live.
+    (function () {
+        var worker = /^(localtest\.me|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localtest.me:8788' : '';
+        if (!worker) return;
+        document.querySelectorAll('.deposit-note').forEach(function (n) { n.hidden = false; });
+        document.querySelectorAll('.deposit-form').forEach(function (f) {
+            f.action = worker + '/pay';
+            f.hidden = false;
+            f.addEventListener('submit', function () {
+                f.elements.attr.value = buildStripeAttributionParam();
+                trackPurchase({ camp: f.elements.camp.value + '_deposit', value: +f.dataset.value });
+            });
+        });
+    })();
+    </script>
 </body>
 </html>

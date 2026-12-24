@@ -94,6 +94,13 @@ Project Settings → Script Properties → verify a real payment logs with `line
 No deployment step at all. Keep the new key at **Checkout Sessions: Read** and nothing else, since
 `Code.gs` only fetches `line_items` with it.
 
+## Revolut
+
+`type: revolut_payment` comes from the Worker in [`infra/revolut-checkout/`](../revolut-checkout/src/index.js), which
+verifies Revolut's signature; the script only checks `WEBHOOK_TOKEN`. Sheet ID is `rev_<order id>`. Meta `Purchase` goes
+out only for a site deposit, with the full package price. `reconcileRevolut` runs from the daily Stripe reconcile trigger
+and needs Script Property `REVOLUT_READ_KEY` (production key, **Orders: Read only**); without it it does nothing.
+
 ## Item names
 
 `resolveItemFromStripe` reads `lookup_key` off each Stripe Price and uses it as the short slug sent to Meta

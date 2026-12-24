@@ -445,6 +445,10 @@
             var item = params.get('item') || '';
             var value = parseFloat(params.get('value')) || 0;
             var sessionId = params.get('session_id') || '';
+            // Revolut deposits come back with order= instead of a Stripe session_id.
+            var orderId = params.get('order') || '';
+            // Empty on production until the checkout Worker is deployed.
+            var checkoutWorker = /^(localtest\.me|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localtest.me:8788' : '';
 
             // Link flags (rules for owners: "thank-you.html links" in CLAUDE.md):
             //   offline=1 — cash/barter client sent the questionnaire by hand;
@@ -464,7 +468,8 @@
                 'weekend_camp': 'Weekend Camp',
                 'media_package': 'Media Package',
                 'morning_deposit': 'Morning Camp (deposit)',
-                'evening_deposit': 'Evening Camp (deposit)'
+                'evening_deposit': 'Evening Camp (deposit)',
+                'weekend_deposit': 'Weekend Camp (deposit)'
             };
             // Offline links carry no value, so the amount comes from the price list.
             var itemPrices = {
@@ -472,14 +477,15 @@
                 'evening_camp': 770,
                 'weekend_camp': 380,
                 'media_package': 130,
-                'morning_deposit': 250,
-                'evening_deposit': 250,
+                'morning_deposit': 390,
+                'evening_deposit': 390,
+                'weekend_deposit': 190,
                 'massage-30': 45,
                 'massage-60': 60,
                 'massage-75': 75
             };
             var label = itemLabels[item] || 'Your booking';
-            var effectiveValue = value || (offline ? (itemPrices[item] || 0) : 0);
+            var effectiveValue = value || (offline || orderId ? (itemPrices[item] || 0) : 0);
 
             // ── Step-by-step questionnaire ──
             // Camp bookings walk through steps 1–6 (contacts → experience → level →
@@ -493,7 +499,7 @@
             var progress = document.getElementById('tyProgress');
             var steps = isCamp ? [1, 2, 3, 4, 5, 6] : [1];
             var currentStep = 1;
-            var storageKey = 'ty_q_' + (sessionId || item || type);
+            var storageKey = 'ty_q_' + (sessionId || orderId || item || type);
 
             function stepEl(n) { return form.querySelector('.ty-step[data-step="' + n + '"]'); }
             function show(el, visible) { el.style.display = visible ? '' : 'none'; }
@@ -702,6 +708,38 @@
                 });
             }
 
+            // Revolut: the URL proves nothing, so the Worker asks Revolut whether the order is paid.
+            if (orderId && checkoutWorker) {
+                var domReady = new Promise(function (resolve) { document.addEventListener('DOMContentLoaded', resolve); });
+                // The buyer can be back before Revolut has completed the order, so ask for ~30 s.
+                var ask = function (triesLeft) {
+                    return fetch(checkoutWorker + '/status?order=' + encodeURIComponent(orderId))
+                        .then(function (r) { return r.ok ? r.json() : null; })
+                        .catch(function () { return null; })
+                        .then(function (order) {
+                            if ((order && order.paid) || triesLeft <= 1) return order;
+                            return new Promise(function (resolve) { setTimeout(resolve, 2000); })
+                                .then(function () { return ask(triesLeft - 1); });
+                        });
+                };
+                var status = ask(15);
+                Promise.all([status, domReady]).then(function (results) {
+                    var order = results[0];
+                    if (!order || !order.paid) {
+                        document.getElementById('tyHeading').textContent = 'Checking your payment';
+                        document.getElementById('tySubtitle').style.display = 'none';
+                        document.getElementById('tyBody').textContent = "We couldn't confirm your payment yet. If you were charged, message us on WhatsApp.";
+                        return;
+                    }
+                    var key = 'ty_tracked_' + orderId;
+                    if (resend || testMode || localStorage.getItem(key)) return;
+                    localStorage.setItem(key, '1');
+                    if (typeof trackConfirmedPurchase === 'function') {
+                        trackConfirmedPurchase({ item: order.item, value: order.value, eventId: 'rev_' + orderId });
+                    }
+                });
+            }
+
             // Follow-up details form — ties to the payment via session_id so
             // the backend can merge it with the Stripe webhook row. Backend
             // matching isn't built yet; this wires the frontend shape.
@@ -727,7 +765,7 @@
                         bookingType: type,
                         item: item,
                         value: effectiveValue,
-                        sessionId: sessionId,
+                        sessionId: sessionId || orderId,
                         fullName: fieldValue('tyName'),
                         email: fieldValue('tyEmail'),
                         phone: fieldValue('tyPhone'),

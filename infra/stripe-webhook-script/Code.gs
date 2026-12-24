@@ -57,6 +57,9 @@ function doPost(e) {
       return ContentService.createTextOutput('Forbidden').setMimeType(ContentService.MimeType.TEXT);
     }
 
+    // Revolut: подпись проверяет Worker (infra/revolut-checkout), сюда приходит готовый заказ.
+    if (body.type === 'revolut_payment') return handleRevolutPayment(body);
+
     const event = body; // было: JSON.parse(e.postData.contents) — уже распарсено выше
 
     if (event.type !== 'checkout.session.completed') {
@@ -119,6 +122,36 @@ function doPost(e) {
   }
 }
 
+// --- Оплаты Revolut ---
+// Строка в таблице пишется первой, как у Stripe. Покупка в Meta уходит только за
+// предоплату (purchaseValue > 0 = полная цена пакета), остаток вторую не создаёт.
+// Метки рекламы — по тому же токену 't-…' из листа Attribution, что и у Stripe.
+// Sandbox: только строка и сообщение с пометкой ТЕСТ, в рекламу ничего.
+function handleRevolutPayment(p) {
+  const id = 'rev_' + p.orderId;
+  const ok = ContentService.createTextOutput('OK').setMimeType(ContentService.MimeType.TEXT);
+  if (paymentRowExists(id)) return ok;
+
+  const label = (p.sandbox ? 'ТЕСТ ' : '') + (p.description || p.item || 'Revolut');
+  appendPaymentRow(id, label, p.amount, p.currency, p.name, p.email, '');
+
+  // Строка уже записана, поэтому сбой разбора меток бросать нельзя.
+  let attr = {};
+  try { attr = parseAttribution(p.attr); }
+  catch (err) { Logger.log('parseAttribution failed: ' + err.message); }
+
+  let capi = '— не нужно (не предоплата с сайта)';
+  let ga4 = capi;
+  if (p.sandbox) capi = ga4 = '— тест, не отправлено';
+  else if (p.purchaseValue > 0) {
+    capi = sendToMetaCAPI(id, p.item, p.purchaseValue, p.currency, p.email, attr.fbc, attr.fbp, { name: p.name }, 1, attr.ip, attr.ua);
+    ga4 = sendToGA4(attr.gcid, p.item, p.purchaseValue, p.currency, id, 1, attr.gsid);
+  }
+  notifyTelegram(label, p.amount, p.currency, p.name, p.email, '',
+    'Revolut\nРеклама: ' + adLine(attr) + '\nMeta CAPI: ' + capi + '\nGA4: ' + ga4);
+  return ok;
+}
+
 // --- Оповещение о сбое внутри doPost (правка 2026-09-30) ---
 // После перехода Worker на «302 = успех» текст 'Error: ...' до Stripe уже не
 // доходит, поэтому о падении скрипта сообщаем сами. Троттлинг обязателен:
@@ -153,6 +186,7 @@ const RECONCILE_WINDOW_DAYS = 3;
 const ALERT_EMAIL = 'thepadelcampcy@gmail.com';
 
 function reconcilePaymentsWithSheet() {
+  reconcileRevolut(); // свой try/catch: сбой одной сверки не отменяет другую
   try {
     const to = Math.floor(Date.now() / 1000);
     const paid = listPaidSessions(to - RECONCILE_WINDOW_DAYS * 86400, to);
@@ -181,6 +215,54 @@ function reconcilePaymentsWithSheet() {
     // тогда, когда что-то сломалось.
     Logger.log('reconcile failed: ' + err.message);
     sendAlert('⚠️ Сверка Stripe и таблицы не выполнилась.\nПричина: ' + err.message);
+  }
+}
+
+// --- Сверка Revolut ↔ Confirmed Payments ---
+// Revolut повторяет вебхук всего 3 раза с шагом 10 минут, поэтому без сверки
+// оплата может не попасть в таблицу. Ключ REVOLUT_READ_KEY: только Orders: Read.
+// Пока ключа нет, ничего не делает. В таблицу ничего не пишет.
+const REVOLUT_LOOKBACK_DAYS = 35; // заказ или ссылка живут до 30 дней до оплаты
+
+function reconcileRevolut() {
+  try {
+    const key = props.getProperty('REVOLUT_READ_KEY');
+    if (!key) return;
+    const from = new Date(Date.now() - REVOLUT_LOOKBACK_DAYS * 86400000).toISOString();
+    const recent = Date.now() - RECONCILE_WINDOW_DAYS * 86400000;
+    const inSheet = new Set(getPaymentSheet().getRange('B2:B').getValues().map(function (r) { return r[0]; }));
+    const missing = [];
+    let before = '';
+    let page = 0;
+    for (; page < 20; page++) {
+      const res = UrlFetchApp.fetch('https://merchant.revolut.com/api/orders?state=completed&limit=100&from_created_date=' +
+        encodeURIComponent(from) + (before ? '&created_before=' + encodeURIComponent(before) : ''), {
+        headers: { Authorization: 'Bearer ' + key, 'Revolut-Api-Version': '2026-10-06' },
+        muteHttpExceptions: true
+      });
+      if (res.getResponseCode() !== 200) {
+        throw new Error('Revolut orders ' + res.getResponseCode() + ': ' + res.getContentText().slice(0, 300));
+      }
+      const orders = JSON.parse(res.getContentText()).orders || [];
+      orders.forEach(function (o) {
+        if (o.type === 'refund') return;
+        // updated_at = момент оплаты (или более позднего изменения)
+        if (new Date(o.updated_at).getTime() >= recent && !inSheet.has('rev_' + o.id)) missing.push(o);
+      });
+      if (orders.length < 100) break;
+      before = orders[orders.length - 1].created_at;
+    }
+    if (page === 20) throw new Error('больше 2000 заказов, сверка неполная');
+    if (!missing.length) { Logger.log('reconcile Revolut OK'); return; }
+    let text = '⚠️ Сверка Revolut: оплата не попала в таблицу\n\n';
+    missing.forEach(function (o) {
+      text += '  rev_' + o.id + ' — ' + o.amount / 100 + ' ' + o.currency + ' — ' + (o.description || '') + '\n';
+    });
+    text += '\nЧто делать: добавить строку в Confirmed Payments с этим ID (колонка Session ID).\n';
+    sendAlert(text);
+  } catch (err) {
+    Logger.log('reconcile Revolut failed: ' + err.message);
+    sendAlert('⚠️ Сверка Revolut и таблицы не выполнилась.\nПричина: ' + err.message);
   }
 }
 
