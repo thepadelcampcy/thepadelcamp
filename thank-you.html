@@ -389,14 +389,6 @@
                                     <option value="XXL">XXL</option>
                                 </select>
                             </div>
-                            <div class="form-group ty-camp-only" data-required>
-                                <div class="form-label" id="tyLabelMedia">We film and take photos at the camp. Can we show you on our website, YouTube and social media? *</div>
-                                <div class="ty-goals-list">
-                                    <label class="ty-goal-option"><input type="radio" name="tyMedia" value="Yes"> <span>Yes, that's fine</span></label>
-                                    <label class="ty-goal-option"><input type="radio" name="tyMedia" value="No"> <span>No, please don't show my face</span></label>
-                                </div>
-                                <span class="ty-question-hint">Your answer doesn't affect your place at the camp. You can change your mind at any time, just message us.</span>
-                            </div>
                             <div class="form-group">
                                 <label class="form-label" id="tyLabelSource" for="tySource">How did you hear about us? <span class="ty-question-hint">(optional)</span></label>
                                 <select id="tySource" name="tySource" class="form-input">
@@ -786,8 +778,7 @@
                         competitive: checked('tyCompetitive').join(', '),
                         tshirt: fieldValue('tyTshirt'),
                         source: fieldValue('tySource'),
-                        // The sheet has no column for this answer, so it travels in Notes.
-                        notes: [isCamp ? 'Photo/video consent: ' + (checked('tyMedia')[0] || '') : '', fieldValue('tyNotes')].filter(Boolean).join('\n'),
+                        notes: fieldValue('tyNotes'),
                         lang: 'en'
                     };
 
