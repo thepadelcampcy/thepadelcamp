@@ -304,6 +304,54 @@
             <style>@media (min-width:1001px){#program-cards{grid-template-columns:repeat(2,minmax(0,1fr));max-width:920px;margin-left:auto;margin-right:auto}}</style>
             <div class="program-cards-grid" id="program-cards">
 
+            <!-- 5-Day Camp (morning or evening group). Old ad links #camp-morning / #camp-evening land here via main.js -->
+            <div class="program-content program-content--ribbon" id="camp-5day" style="scroll-margin-top:76px">
+                <div class="spots-ribbon">Booking open</div>
+                <h3 class="program-card-title" style="font-size:28px;line-height:1.1;margin:0 64px 10px 0;letter-spacing:.5px">5-DAY CAMP</h3>
+                <p class="program-dates" style="font-weight:700;color:#ff4d00">&#128197; 22&ndash;26 February 2027</p>
+                <div class="early-bird-badge">
+                    <div class="early-bird-badge-col">
+                        <span class="early-bird-badge-label">Full price</span>
+                        <span class="early-bird-badge-price">&euro;790</span>
+                    </div>
+                    <div class="early-bird-badge-divider"></div>
+                    <div class="early-bird-badge-col">
+                        <span class="early-bird-badge-label">Deposit</span>
+                        <span class="early-bird-badge-price">&euro;390</span>
+                    </div>
+                </div>
+
+                <ul class="price-includes">
+                    <li>5 days training (Mon&ndash;Fri)</li>
+                    <li>3 hours a day &middot; 15 hours coaching</li>
+                    <li>Morning or evening group</li>
+                    <li>Spanish professional coaches</li>
+                    <li>Max 4 players per court</li>
+                </ul>
+
+                <div class="program-details-block">
+                    <div class="program-meta">
+                        <span class="program-hours">5 DAYS &middot; 15 HOURS</span>
+                        <button type="button" class="btn-view-details" aria-expanded="false" data-label-view="Show more" data-label-hide="Show less">Show more</button>
+                    </div>
+                    <div class="program-details">
+                        <h3 class="program-details-title">5-DAY CAMP &middot; 3 HOURS A DAY</h3>
+                        <p class="program-details-subtitle">5 days &middot; Monday&ndash;Friday &middot; 15 hours of structured professional coaching &middot; morning or evening group</p>
+
+                        <p>Five consecutive days of focused padel training with professional Spanish coaches: enough continuity to understand your game, work on specific weaknesses and turn new techniques into better decisions on court.</p>
+                        <p>From Monday to Friday you train for <strong>3 hours a day</strong>, <strong>15 hours of quality coaching</strong> in total. Training takes place in small groups with a maximum of <strong>4 players per court</strong>, so the coaches work closely with every player and give individual technical corrections, tactical guidance and practical feedback.</p>
+                        <p>The program combines technical development with real-game situations. You will work on positioning, defense, transition to the net, net play, attacking patterns, overheads, partner coordination and tactical decision-making. Instead of simply hitting more balls, you learn <strong>when to use each shot, why to use it and how to build the point together with your partner</strong>.</p>
+                        <p><strong>Choose your group:</strong> train in the <strong>morning</strong> and keep your afternoons and evenings free, or in the <strong>evening</strong> if you work or have daytime commitments. Both groups follow the same program with the same coaches.</p>
+                        <p><strong>Schedule:</strong> the morning group trains 09:00&ndash;12:00 and the evening group 18:00&ndash;21:00. The price is the same for both groups.</p>
+                        <p><strong>Perfect for:</strong> players who want a serious week of padel development that fits around their day.</p>
+                    </div>
+                </div>
+
+                <a href="https://checkout.revolut.com/pay/710bf03a-9126-4920-bb7f-42f334888332" class="btn btn-primary btn-block schedule-cta" onclick="trackPurchase({camp:'morning_deposit',value:790})">Book Morning Camp</a>
+                <a href="https://checkout.revolut.com/pay/de0b58d8-4d40-4254-adf1-7e96ba2c7872" class="btn btn-primary btn-block schedule-cta" style="margin-top:12px" onclick="trackPurchase({camp:'evening_deposit',value:790})">Book Evening Camp</a>
+                <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--gray-600)">Payment is accepted by <strong>ANDAMA</strong>, our partner company. After paying, <a href="https://wa.me/35797497756?text=Hi!%20I%27ve%20paid%20the%20deposit%20for%20the%205-Day%20Camp%2C%2022-26%20February%202027.%20Group%20%28morning%20or%20evening%29%3A%20.%20My%20name%3A%20" target="_blank" rel="noopener nofollow" style="text-decoration:underline">message us on WhatsApp</a> with your name.</p>
+            </div>
+
             <!-- Weekend Camp -->
             <div class="program-content program-content--ribbon" id="camp-weekend">
                 <div class="spots-ribbon">Booking open</div>
@@ -362,54 +410,6 @@
 
                 <a href="https://checkout.revolut.com/pay/465e4286-c04f-4236-b635-3a5f52fb5e54" class="btn btn-primary btn-block schedule-cta" onclick="trackPurchase({camp:'weekend_deposit',value:390})">Book Weekend Camp</a>
                 <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--gray-600)">Payment is accepted by <strong>ANDAMA</strong>, our partner company. After paying, <a href="https://wa.me/35797497756?text=Hi!%20I%27ve%20paid%20the%20deposit%20for%20the%20Weekend%20Camp%2C%2027-28%20February%202027.%20My%20name%3A%20" target="_blank" rel="noopener nofollow" style="text-decoration:underline">message us on WhatsApp</a> with your name.</p>
-            </div>
-
-            <!-- 5-Day Camp (morning or evening group). Old ad links #camp-morning / #camp-evening land here via main.js -->
-            <div class="program-content program-content--ribbon" id="camp-5day" style="scroll-margin-top:76px">
-                <div class="spots-ribbon">Booking open</div>
-                <h3 class="program-card-title" style="font-size:28px;line-height:1.1;margin:0 64px 10px 0;letter-spacing:.5px">5-DAY CAMP</h3>
-                <p class="program-dates" style="font-weight:700;color:#ff4d00">&#128197; 22&ndash;26 February 2027</p>
-                <div class="early-bird-badge">
-                    <div class="early-bird-badge-col">
-                        <span class="early-bird-badge-label">Full price</span>
-                        <span class="early-bird-badge-price">&euro;790</span>
-                    </div>
-                    <div class="early-bird-badge-divider"></div>
-                    <div class="early-bird-badge-col">
-                        <span class="early-bird-badge-label">Deposit</span>
-                        <span class="early-bird-badge-price">&euro;390</span>
-                    </div>
-                </div>
-
-                <ul class="price-includes">
-                    <li>5 days training (Mon&ndash;Fri)</li>
-                    <li>3 hours a day &middot; 15 hours coaching</li>
-                    <li>Morning or evening group</li>
-                    <li>Spanish professional coaches</li>
-                    <li>Max 4 players per court</li>
-                </ul>
-
-                <div class="program-details-block">
-                    <div class="program-meta">
-                        <span class="program-hours">5 DAYS &middot; 15 HOURS</span>
-                        <button type="button" class="btn-view-details" aria-expanded="false" data-label-view="Show more" data-label-hide="Show less">Show more</button>
-                    </div>
-                    <div class="program-details">
-                        <h3 class="program-details-title">5-DAY CAMP &middot; 3 HOURS A DAY</h3>
-                        <p class="program-details-subtitle">5 days &middot; Monday&ndash;Friday &middot; 15 hours of structured professional coaching &middot; morning or evening group</p>
-
-                        <p>Five consecutive days of focused padel training with professional Spanish coaches: enough continuity to understand your game, work on specific weaknesses and turn new techniques into better decisions on court.</p>
-                        <p>From Monday to Friday you train for <strong>3 hours a day</strong>, <strong>15 hours of quality coaching</strong> in total. Training takes place in small groups with a maximum of <strong>4 players per court</strong>, so the coaches work closely with every player and give individual technical corrections, tactical guidance and practical feedback.</p>
-                        <p>The program combines technical development with real-game situations. You will work on positioning, defense, transition to the net, net play, attacking patterns, overheads, partner coordination and tactical decision-making. Instead of simply hitting more balls, you learn <strong>when to use each shot, why to use it and how to build the point together with your partner</strong>.</p>
-                        <p><strong>Choose your group:</strong> train in the <strong>morning</strong> and keep your afternoons and evenings free, or in the <strong>evening</strong> if you work or have daytime commitments. Both groups follow the same program with the same coaches.</p>
-                        <p><strong>Schedule:</strong> the morning group trains 09:00&ndash;12:00 and the evening group 18:00&ndash;21:00. The price is the same for both groups.</p>
-                        <p><strong>Perfect for:</strong> players who want a serious week of padel development that fits around their day.</p>
-                    </div>
-                </div>
-
-                <a href="https://checkout.revolut.com/pay/710bf03a-9126-4920-bb7f-42f334888332" class="btn btn-primary btn-block schedule-cta" onclick="trackPurchase({camp:'morning_deposit',value:790})">Book Morning Camp</a>
-                <a href="https://checkout.revolut.com/pay/de0b58d8-4d40-4254-adf1-7e96ba2c7872" class="btn btn-primary btn-block schedule-cta" style="margin-top:12px" onclick="trackPurchase({camp:'evening_deposit',value:790})">Book Evening Camp</a>
-                <p style="margin:12px 0 0;text-align:center;font-size:13px;line-height:1.5;color:var(--gray-600)">Payment is accepted by <strong>ANDAMA</strong>, our partner company. After paying, <a href="https://wa.me/35797497756?text=Hi!%20I%27ve%20paid%20the%20deposit%20for%20the%205-Day%20Camp%2C%2022-26%20February%202027.%20Group%20%28morning%20or%20evening%29%3A%20.%20My%20name%3A%20" target="_blank" rel="noopener nofollow" style="text-decoration:underline">message us on WhatsApp</a> with your name.</p>
             </div>
 
             </div>
