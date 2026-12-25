@@ -1554,6 +1554,11 @@ section[id],
         aspect-ratio: 4 / 3;
     }
 
+    /* Coaches: one photo is enough on phones */
+    #coaches .venue-photos img:not(:first-child) {
+        display: none;
+    }
+
     /* MyQPadel photos: one at a time, swipe for the rest (dots come from
        initServicesCarouselDots in main.js) */
     #venue .venue-photos {
