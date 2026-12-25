@@ -183,10 +183,18 @@ function initProgramTabs() {
             if (grid) {
                 clearTimeout(grid._relaxTimer);
                 if (!isActive) {
+                    // hold the stretched heights so dropping the stretch does not shrink the neighbour
+                    // shortcut: not recalculated on window resize while a card stays open
+                    if (!grid.classList.contains('has-open')) {
+                        Array.from(grid.children).forEach(card => { card.style.minHeight = card.offsetHeight + 'px'; });
+                    }
                     grid.classList.add('has-open');
                 } else if (!grid.querySelector('.program-details-block.active')) {
                     // wait for the 0.4s collapse before the cards are equalised again
-                    grid._relaxTimer = setTimeout(() => grid.classList.remove('has-open'), 450);
+                    grid._relaxTimer = setTimeout(() => {
+                        grid.classList.remove('has-open');
+                        Array.from(grid.children).forEach(card => { card.style.minHeight = ''; });
+                    }, 450);
                 }
             }
         });

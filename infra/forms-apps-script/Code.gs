@@ -304,8 +304,8 @@ function sendLeadWelcomeEmail(email, name, data) {
   const first = String(val(name)).trim().split(/\s+/)[0];
   // Готовое сообщение в WhatsApp: человек нажимает, и ему не нужно ничего придумывать
   const waText = isRu
-    ? 'Здравствуйте! Хочу узнать про ваш следующий лагерь (конец февраля / начало марта).'
-    : "Hi! I'd like to know about your next camp (late February / early March).";
+    ? 'Здравствуйте! У меня вопрос про лагерь 22-28 февраля.'
+    : "Hi! I have a question about the camp on 22-28 February.";
   const wa = '<a href="https://wa.me/35797497756?text=' + encodeURIComponent(waText) + '">+357 97 497756</a>';
   const style = 'margin:0 0 12px 0';
 
@@ -313,15 +313,15 @@ function sendLeadWelcomeEmail(email, name, data) {
   const htmlBody = isRu
     ? `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">
 <p style="${style}">Здравствуйте, ${esc(first)}!</p>
-<p style="${style}">Спасибо, что подписались. Следующий лагерь мы планируем на конец февраля – начало марта 2027 года в Лимассоле. Точные даты объявим в ближайшее время, и вы узнаете о них первыми.</p>
-<p style="${style}">Если есть вопросы или пожелания по датам, просто ответьте на это письмо или напишите нам в WhatsApp: ${wa}.</p>
+<p style="${style}">Спасибо, что подписались. Даты следующего лагеря уже есть: 22-28 февраля 2027 года, MyQPadel, Лимассол. 5-дневный лагерь (утро или вечер) идёт 22-26 февраля, лагерь на выходные - 27-28 февраля. Забронировать место депозитом можно на сайте: <a href="https://thepadelcamp.com.cy/ru/#program-cards">thepadelcamp.com.cy/ru/</a>.</p>
+<p style="${style}">Если есть вопросы, просто ответьте на это письмо или напишите нам в WhatsApp: ${wa}.</p>
 <p style="${style}">С уважением,<br>Анастасия<br>The Padel Camp Cyprus</p>
 <p style="margin:0"><a href="mailto:thepadelcampcy@gmail.com">thepadelcampcy@gmail.com</a><br><a href="https://thepadelcamp.com.cy">thepadelcamp.com.cy</a></p>
 </div>`
     : `<div style="font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:1.5;color:#222">
 <p style="${style}">Hi ${esc(first)},</p>
-<p style="${style}">Thanks for signing up. We're planning our next camp for late February to early March 2027 in Limassol. We'll announce the exact dates soon, and you'll be the first to know.</p>
-<p style="${style}">If you have any questions or preferences about the dates, just reply to this email or message us on WhatsApp: ${wa}.</p>
+<p style="${style}">Thanks for signing up. The dates of our next camp are set: 22-28 February 2027 at MyQPadel, Limassol. The 5-Day Camp (morning or evening) runs 22-26 February, the Weekend Camp 27-28 February. You can reserve your place with a deposit on our website: <a href="https://thepadelcamp.com.cy/#program-cards">thepadelcamp.com.cy</a>.</p>
+<p style="${style}">If you have any questions, just reply to this email or message us on WhatsApp: ${wa}.</p>
 <p style="${style}">Kind regards,<br>Anastasia<br>The Padel Camp Cyprus</p>
 <p style="margin:0"><a href="mailto:thepadelcampcy@gmail.com">thepadelcampcy@gmail.com</a><br><a href="https://thepadelcamp.com.cy">thepadelcamp.com.cy</a></p>
 </div>`;

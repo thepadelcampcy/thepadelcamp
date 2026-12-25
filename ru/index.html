@@ -64,6 +64,88 @@
     <!-- Structured Data -->
     <script type="application/ld+json">
     {
+        "@context": "https://schema.org",
+        "@type": "SportsEvent",
+        "image": [
+            "https://thepadelcamp.com.cy/assets/images/og-image.jpg"
+        ],
+        "name": "Padel Camp Кипр 2027",
+        "description": "Интенсивный тренировочный лагерь по паделу с профессиональными испанскими тренерами в Лимассоле, Кипр. Мини-группы (1:4), техника, тактика, игровая практика.",
+        "startDate": "2027-02-22",
+        "endDate": "2027-02-28",
+        "eventStatus": "https://schema.org/EventScheduled",
+        "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+        "location": {
+            "@type": "Place",
+            "name": "MyQPadel",
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": "Лимассол",
+                "addressCountry": "CY"
+            }
+        },
+        "offers": [
+            {
+                "@type": "Offer",
+                "name": "Morning Camp",
+                "price": "790",
+                "priceCurrency": "EUR",
+                "validFrom": "2026-12-24",
+                "availability": "https://schema.org/InStock",
+                "url": "https://thepadelcamp.com.cy/ru/#program-cards"
+            },
+            {
+                "@type": "Offer",
+                "name": "Evening Camp",
+                "price": "790",
+                "priceCurrency": "EUR",
+                "validFrom": "2026-12-24",
+                "availability": "https://schema.org/InStock",
+                "url": "https://thepadelcamp.com.cy/ru/#program-cards"
+            },
+            {
+                "@type": "Offer",
+                "name": "Weekend Camp",
+                "price": "390",
+                "priceCurrency": "EUR",
+                "validFrom": "2026-12-24",
+                "availability": "https://schema.org/InStock",
+                "url": "https://thepadelcamp.com.cy/ru/#program-cards"
+            }
+        ],
+        "organizer": {
+            "@type": "Organization",
+            "name": "The Padel Camp Cyprus",
+            "url": "https://thepadelcamp.com.cy",
+            "contactPoint": {
+                "@type": "ContactPoint",
+                "telephone": "+357-97-497756",
+                "contactType": "customer service",
+                "areaServed": "CY",
+                "availableLanguage": [
+                    "English",
+                    "Russian",
+                    "Greek",
+                    "Spanish"
+                ],
+                "url": "https://wa.me/35797497756"
+            },
+            "sameAs": [
+                "https://www.instagram.com/thepadelcampcy",
+                "https://www.facebook.com/Thepadelcamp/",
+                "https://www.youtube.com/@thepadelcamp"
+            ]
+        },
+        "sport": "Padel",
+        "inLanguage": [
+            "en",
+            "ru",
+            "el"
+        ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "inLanguage": "ru",
@@ -184,7 +266,7 @@
         <div class="hero-overlay"></div>
         <div class="hero-content">
             <div class="hero-text">
-                <p class="hero-eyebrow">ТРЕНИРУЙСЯ · ИГРАЙ · УЧИСЬ</p>
+                <p class="hero-eyebrow">ТРЕНИРУЙСЯ · ИГРАЙ · РАСТИ</p>
                 <h1 class="hero-title">Тренируйся<br><em class="accent">как профи</em> <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">&mdash; падел-кэмп в Лимассоле, Кипр</span></h1>
                 <p class="hero-dates"><span>Следующий лагерь: 22&ndash;28 февраля 2027</span><span class="hero-dates-sep"> &middot; </span><span>MyQPadel, Лимассол</span></p>
                 <p class="hero-subtitle">Интенсивный лагерь по паделю в Лимассоле, Кипр, с профессиональными тренерами из Испании. Наши опытные тренеры помогут вам выйти на новый уровень игры.</p>
@@ -1058,6 +1140,6 @@
     </a>
 
     <script src="../assets/js/pixels.js?v=33"></script>
-    <script src="../assets/js/main.js?v=35"></script>
+    <script src="../assets/js/main.js?v=36"></script>
 </body>
 </html>
