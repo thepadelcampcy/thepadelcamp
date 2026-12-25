@@ -1,0 +1,18 @@
+name = "padelcamp-revolut-checkout"
+main = "src/index.js"
+compatibility_date = "2026-09-14"
+
+# Sandbox values. REVOLUT_API_KEY is a secret, never put it here.
+# Going live: REVOLUT_API = "https://merchant.revolut.com", RETURN_URL = the thank-you page.
+[vars]
+REVOLUT_API = "https://sandbox-merchant.revolut.com"
+# localtest.me is a public name that resolves to 127.0.0.1: Revolut rejects "localhost" and bare IPs.
+RETURN_URL = "http://localtest.me:8000/thank-you.html"
+
+# Live: npx wrangler deploy --env production  (secrets: add --env production too)
+[env.production.vars]
+REVOLUT_API = "https://merchant.revolut.com"
+RETURN_URL = "https://thepadelcamp.com.cy/thank-you.html"
+
+[observability]
+enabled = true
