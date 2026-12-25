@@ -1553,6 +1553,34 @@ section[id],
     .venue-photos .venue-photo-wide {
         aspect-ratio: 4 / 3;
     }
+
+    /* MyQPadel photos: one at a time, swipe for the rest (dots come from
+       initServicesCarouselDots in main.js) */
+    #venue .venue-photos {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        margin-bottom: 8px;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    #venue .venue-photos::-webkit-scrollbar {
+        display: none;
+    }
+
+    #venue .venue-photos img {
+        flex: 0 0 88%;
+        width: 88%;
+        scroll-snap-align: start;
+    }
+
+    #venue .venue-photos + .services-dots {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-bottom: 20px;
+    }
 }
 
 /* Simple Venue Layout */
