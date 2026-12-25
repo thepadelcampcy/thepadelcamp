@@ -51,6 +51,16 @@
             color: var(--gray-500);
             text-decoration: none;
         }
+        .back-to-booking.back-link {
+            position: sticky;
+            top: 80px;
+            z-index: 5;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: #fff;
+            border: 1px solid var(--gray-300);
+            color: var(--black);
+        }
         .back-link:hover {
             color: var(--black);
         }
@@ -71,7 +81,7 @@
     </header>
 
     <div class="policy-page">
-        <a href="/" class="back-link">&larr; Back to Home</a>
+        <a href="/#program-cards" class="back-link back-to-booking">&larr; Back to booking</a>
 
         <h1>Terms & Conditions</h1>
         <p class="last-updated">Last updated: December 2026</p>
@@ -185,10 +195,21 @@
             <li><strong>Email:</strong> thepadelcampcy@gmail.com</li>
         </ul>
 
-        <p style="margin-top: 60px;"><a href="/" class="btn btn-primary">Back to Home</a></p>
+        <p style="margin-top: 60px;"><a href="/#program-cards" class="btn btn-primary back-to-booking">Back to booking</a></p>
     </div>
 
     <script src="assets/js/pixels.js?v=33"></script>
     <script src="assets/js/main.js?v=35"></script>
+    <script>
+    // Came from a home page: go back to the exact spot. Otherwise the link opens the booking cards.
+    document.querySelectorAll('.back-to-booking').forEach(function(a) {
+        a.addEventListener('click', function(e) {
+            if (document.referrer.indexOf(location.origin) === 0 && /^\/((ru|el)\/)?(index\.html)?$/.test(new URL(document.referrer).pathname) && history.length > 1) {
+                e.preventDefault();
+                history.back();
+            }
+        });
+    });
+    </script>
 </body>
 </html>
