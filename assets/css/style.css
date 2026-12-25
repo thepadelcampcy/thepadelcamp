@@ -1554,8 +1554,8 @@ section[id],
         aspect-ratio: 4 / 3;
     }
 
-    /* Coaches: one photo is enough on phones */
-    #coaches .venue-photos img:not(:first-child) {
+    /* Coaches: one photo (the second) is enough on phones */
+    #coaches .venue-photos img:not(:nth-child(2)) {
         display: none;
     }
 
