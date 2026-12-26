@@ -9,7 +9,7 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/"/>
         <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://thepadelcamp.com.cy/"/>
-        <lastmod>2026-08-25</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -21,7 +21,7 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/"/>
         <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://thepadelcamp.com.cy/"/>
-        <lastmod>2026-08-25</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -33,7 +33,7 @@
         <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/"/>
         <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/"/>
         <xhtml:link rel="alternate" hreflang="x-default" href="https://thepadelcamp.com.cy/"/>
-        <lastmod>2026-08-25</lastmod>
+        <lastmod>2026-12-25</lastmod>
         <changefreq>weekly</changefreq>
         <priority>1.0</priority>
     </url>
@@ -109,72 +109,6 @@
         <lastmod>2026-02-07</lastmod>
         <changefreq>yearly</changefreq>
         <priority>0.3</priority>
-    </url>
-
-    <!-- Register Morning/Evening Camp - English -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/register/morning-evening.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/morning-evening.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Register Morning/Evening Camp - Russian -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/ru/register/morning-evening.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/morning-evening.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Register Morning/Evening Camp - Greek -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/el/register/morning-evening.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/morning-evening.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/morning-evening.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Register Weekend Camp - English -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/register/weekend.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/weekend.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Register Weekend Camp - Russian -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/ru/register/weekend.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/weekend.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
-    </url>
-
-    <!-- Register Weekend Camp - Greek -->
-    <url>
-        <loc>https://thepadelcamp.com.cy/el/register/weekend.html</loc>
-        <xhtml:link rel="alternate" hreflang="en" href="https://thepadelcamp.com.cy/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="ru" href="https://thepadelcamp.com.cy/ru/register/weekend.html"/>
-        <xhtml:link rel="alternate" hreflang="el" href="https://thepadelcamp.com.cy/el/register/weekend.html"/>
-        <lastmod>2026-09-29</lastmod>
-        <changefreq>monthly</changefreq>
-        <priority>0.9</priority>
     </url>
 
     <!-- Blog (English only) -->
