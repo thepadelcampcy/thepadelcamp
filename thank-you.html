@@ -448,7 +448,7 @@
             // Revolut deposits come back with order= instead of a Stripe session_id.
             var orderId = params.get('order') || '';
             // Empty on production until the checkout Worker is deployed.
-            var checkoutWorker = /^(localtest\.me|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localtest.me:8788' : '';
+            var checkoutWorker = /^(localtest\.me|localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localtest.me:8788' : 'https://padelcamp-revolut-checkout-production.thepadelcampcy.workers.dev';
 
             // Link flags (rules for owners: "thank-you.html links" in CLAUDE.md):
             //   offline=1 — cash/barter client sent the questionnaire by hand;

@@ -2,9 +2,9 @@
 // Prices live here: the browser only sends the package name.
 // amount = deposit charged now (cents); full = package price in EUR, reported to ads as the sale value.
 const DEPOSITS = {
-    weekend: { amount: 19000, full: 390, name: 'Weekend Camp deposit' },
-    morning: { amount: 39000, full: 790, name: 'Morning Camp deposit' },
-    evening: { amount: 39000, full: 790, name: 'Evening Camp deposit' },
+    weekend: { amount: 19000, full: 390, name: 'Deposit Weekend Camp - Feb 2027', link: 'https://checkout.revolut.com/pay/465e4286-c04f-4236-b635-3a5f52fb5e54' },
+    morning: { amount: 39000, full: 790, name: 'Deposit Morning Camp - Feb 2027', link: 'https://checkout.revolut.com/pay/710bf03a-9126-4920-bb7f-42f334888332' },
+    evening: { amount: 39000, full: 790, name: 'Deposit Evening Camp - Feb 2027', link: 'https://checkout.revolut.com/pay/de0b58d8-4d40-4254-adf1-7e96ba2c7872' },
 };
 const fullPrice = item => DEPOSITS[item.replace(/_deposit$/, '')]?.full;
 
@@ -115,9 +115,10 @@ export default {
                     merchant_order_data: { reference: `${camp}_deposit${attr}` },
                 }),
             });
+            // API down or key revoked: the static dashboard link still takes the money.
             if (!res.ok) {
                 console.log('create order failed', res.status, (await res.text()).slice(0, 300));
-                return new Response('Payment is temporarily unavailable. Please message us on WhatsApp.', { status: 502 });
+                return Response.redirect(DEPOSITS[camp].link, 303);
             }
             const order = await res.json();
             // Revolut adds nothing to redirect_url, and the id exists only now. A failure must not block the payment.

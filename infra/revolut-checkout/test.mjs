@@ -87,4 +87,9 @@ for (const bad of [{ amount: 0, title: 'x' }, { amount: 5000, title: 'x' }, { am
 assert.equal(made, undefined);
 assert.deepEqual(await (await link({ amount: 321, title: 'Balance Morning - John' })).json(), { url: 'https://checkout/x', id: 'o9' });
 assert.deepEqual([made.amount, made.currency, made.description], [32100, 'EUR', 'Balance Morning - John']);
+// Revolut refuses to create the order: the buyer still gets a payable static link
+globalThis.fetch = async () => new Response('no', { status: 401 });
+const fb = await pay('evening');
+assert.equal(fb.status, 303);
+assert.match(fb.headers.get('location'), /checkout\.revolut\.com\/pay\/de0b58d8/);
 console.log('ok');
