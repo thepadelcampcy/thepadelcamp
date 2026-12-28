@@ -2,9 +2,9 @@
 // Prices live here: the browser only sends the package name.
 // amount = deposit charged now (cents); full = package price in EUR, reported to ads as the sale value.
 const DEPOSITS = {
-    weekend: { amount: 19000, full: 380, name: 'Weekend Camp deposit' },
-    morning: { amount: 39000, full: 770, name: 'Morning Camp deposit' },
-    evening: { amount: 39000, full: 770, name: 'Evening Camp deposit' },
+    weekend: { amount: 19000, full: 390, name: 'Weekend Camp deposit' },
+    morning: { amount: 39000, full: 790, name: 'Morning Camp deposit' },
+    evening: { amount: 39000, full: 790, name: 'Evening Camp deposit' },
 };
 const fullPrice = item => DEPOSITS[item.replace(/_deposit$/, '')]?.full;
 
@@ -38,7 +38,10 @@ async function webhook(request, env) {
     if (!res.ok) return new Response('Order lookup failed', { status: 502 });
     const order = await res.json();
     const payment = (order.payments || []).find(p => p.state === 'captured' || p.state === 'completed') || {};
-    const [item, attr = ''] = (order.merchant_order_data?.reference || '').split('|');
+    let [item, attr = ''] = (order.merchant_order_data?.reference || '').split('|');
+    // Dashboard payment links have no reference: recognise deposits by link title and amount.
+    const link = !item && /^Deposit (Weekend|Morning|Evening) Camp\b/.exec(order.description || '')?.[1].toLowerCase();
+    if (link && DEPOSITS[link].amount === order.amount) item = `${link}_deposit`;
     const data = {
         type: 'revolut_payment',
         sandbox: env.REVOLUT_API.includes('sandbox'),
@@ -76,6 +79,22 @@ export default {
         const url = new URL(request.url);
 
         if (request.method === 'POST' && url.pathname === '/webhook') return webhook(request, env);
+
+        // One-off payment link for the owner (balances, discounts). Creates orders only: no refunds, no reads.
+        if (url.pathname === '/link' && request.method === 'POST') {
+            if (!env.LINK_TOKEN || request.headers.get('Authorization') !== `Bearer ${env.LINK_TOKEN}`) return new Response('Forbidden', { status: 403 });
+            const { amount, title } = await request.json().catch(() => ({}));
+            if (!(amount >= 1 && amount <= 2000) || typeof title !== 'string' || !title.trim() || title.length > 100) {
+                return new Response('amount 1..2000 (EUR) and title up to 100 characters', { status: 400 });
+            }
+            const created = await revolut(env, 'orders', {
+                method: 'POST',
+                body: JSON.stringify({ amount: Math.round(amount * 100), currency: 'EUR', description: title.trim() }),
+            });
+            if (!created.ok) return new Response(`Revolut answered ${created.status} ${(await created.text()).slice(0, 300)}`, { status: 502 });
+            const order = await created.json();
+            return Response.json({ url: order.checkout_url, id: order.id });
+        }
 
         if (request.method === 'POST' && url.pathname === '/pay') {
             const form = await request.formData();

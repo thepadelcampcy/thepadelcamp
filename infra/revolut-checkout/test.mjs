@@ -37,17 +37,17 @@ const status = async order => {
     return (await worker.fetch(new Request(`http://x/status?order=${id}`), env)).json();
 };
 const deposit = { state: 'completed', amount: 19000, merchant_order_data: { reference: 'weekend_deposit' } };
-assert.deepEqual(await status(deposit), { paid: true, item: 'weekend_deposit', value: 380 });
+assert.deepEqual(await status(deposit), { paid: true, item: 'weekend_deposit', value: 390 });
 assert.deepEqual(await status({ ...deposit, state: 'pending' }), { paid: false });
 assert.deepEqual(await status({ state: 'completed', amount: 100 }), { paid: false });
 assert.equal((await worker.fetch(new Request('http://x/status?order=../webhooks'), env)).status, 400);
 // /webhook: signed ORDER_COMPLETED is forwarded once, anything else is not
-let forwarded, upstreamOk = true;
+let forwarded, upstreamOk = true, override = {};
 globalThis.fetch = async (url, init) => {
     if (url === 'http://script') { forwarded = JSON.parse(init.body); return new Response(upstreamOk ? 'OK' : 'Error: x'); }
     return Response.json({ id: 'o1', amount: 39000, currency: 'EUR', description: 'Morning Camp deposit',
         merchant_order_data: { reference: 'morning_deposit' },
-        payments: [{ state: 'captured', payer: { email: 'a@b.c' }, payment_method: { cardholder_name: 'A B' } }] });
+        payments: [{ state: 'captured', payer: { email: 'a@b.c' }, payment_method: { cardholder_name: 'A B' } }], ...override });
 };
 const hookEnv = { ...env, REVOLUT_WEBHOOK_SECRET: 's', APPS_SCRIPT_URL: 'http://script' };
 const hook = (event, { secret = 's', ts = Date.now() } = {}) => {
@@ -62,7 +62,29 @@ assert.equal((await hook('ORDER_COMPLETED', { ts: Date.now() - 600000 })).status
 assert.equal((await hook('ORDER_AUTHORISED')).status, 200);
 assert.equal(forwarded, undefined);
 assert.equal((await hook('ORDER_COMPLETED')).status, 200);
-assert.deepEqual([forwarded.amount, forwarded.purchaseValue, forwarded.email, forwarded.sandbox], [390, 770, 'a@b.c', true]);
+assert.deepEqual([forwarded.amount, forwarded.purchaseValue, forwarded.email, forwarded.sandbox], [390, 790, 'a@b.c', true]);
+// dashboard link: no reference, deposit recognised by title + amount; balance links are not purchases
+const linked = async (description, amount) => {
+    override = { merchant_order_data: undefined, description, amount };
+    await hook('ORDER_COMPLETED');
+    return [forwarded.item, forwarded.purchaseValue];
+};
+assert.deepEqual(await linked('Deposit Weekend Camp - Feb 2027', 19000), ['weekend_deposit', 390]);
+assert.deepEqual(await linked('Deposit Evening Camp - Feb 2027', 39000), ['evening_deposit', 790]);
+assert.deepEqual(await linked('Deposit Evening Camp - Feb 2027', 100), ['', 0]);
+assert.deepEqual(await linked('Balance 5-day Camp', 39000), ['', 0]);
+override = {};
 upstreamOk = false;
 assert.equal((await hook('ORDER_COMPLETED')).status, 502); // Revolut will retry
+// /link: only with the token, only sane amounts
+let made;
+globalThis.fetch = async (url, init) => { assert.equal(url, `${env.REVOLUT_API}/api/orders`); made = JSON.parse(init.body); return Response.json({ id: 'o9', checkout_url: 'https://checkout/x' }); };
+const link = (body, token = 't', e = { ...env, LINK_TOKEN: 't' }) => worker.fetch(new Request('http://x/link',
+    { method: 'POST', headers: { Authorization: `Bearer ${token}` }, body: JSON.stringify(body) }), e);
+assert.equal((await link({ amount: 321, title: 'Balance' }, 'wrong')).status, 403);
+assert.equal((await link({ amount: 321, title: 'Balance' }, 'undefined', env)).status, 403);
+for (const bad of [{ amount: 0, title: 'x' }, { amount: 5000, title: 'x' }, { amount: '5', title: ' ' }, {}]) assert.equal((await link(bad)).status, 400);
+assert.equal(made, undefined);
+assert.deepEqual(await (await link({ amount: 321, title: 'Balance Morning - John' })).json(), { url: 'https://checkout/x', id: 'o9' });
+assert.deepEqual([made.amount, made.currency, made.description], [32100, 'EUR', 'Balance Morning - John']);
 console.log('ok');
